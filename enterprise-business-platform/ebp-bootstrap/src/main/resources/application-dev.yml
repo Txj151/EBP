@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${EBP_DB_URL:jdbc:mysql://localhost:3307/ebp_platform?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${EBP_DB_USERNAME:ebp}
+    password: ${EBP_DB_PASSWORD:ebp}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 3000
+
+logging:
+  level:
+    com.ebp: debug

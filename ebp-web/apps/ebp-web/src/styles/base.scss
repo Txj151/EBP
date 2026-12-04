@@ -1,0 +1,132 @@
+@use './mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  font-size: var(--ebp-font-size-base);
+  line-height: var(--ebp-line-height-base);
+  color: var(--ebp-color-text-primary);
+  background: var(--ebp-color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: var(--ebp-line-height-tight);
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ebp-color-primary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ebp-color-primary-hover);
+  }
+}
+
+// 键盘焦点：统一可见，不依赖浏览器默认
+:focus-visible {
+  outline: 2px solid var(--ebp-color-primary);
+  outline-offset: 2px;
+}
+
+// ---------- 页面骨架 ----------
+.ebp-page {
+  @include surface;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ebp-spacing-4);
+  padding: var(--ebp-content-padding);
+}
+
+.ebp-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ebp-spacing-3);
+}
+
+.ebp-page__title {
+  font-size: var(--ebp-font-size-xl);
+  font-weight: 600;
+  color: var(--ebp-color-text-primary);
+}
+
+.ebp-page__subtitle {
+  margin-top: var(--ebp-spacing-1);
+  font-size: var(--ebp-font-size-sm);
+  color: var(--ebp-color-text-tertiary);
+}
+
+.ebp-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ebp-spacing-2);
+}
+
+.ebp-page__toolbar-spacer {
+  flex: 1;
+}
+
+// 内容区容器：限制超宽屏的阅读跨度
+.ebp-content {
+  width: 100%;
+  max-width: var(--ebp-content-max-width);
+  margin-inline: auto;
+}
+
+// ---------- 数据展示 ----------
+.ebp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ebp-text-muted {
+  color: var(--ebp-color-text-tertiary);
+}
+
+// ---------- 无障碍 ----------
+.ebp-visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

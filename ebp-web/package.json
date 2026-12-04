@@ -1,0 +1,35 @@
+{
+  "name": "ebp-web-root",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ebp/web dev",
+    "build": "pnpm --filter @ebp/web build",
+    "build-only": "pnpm --filter @ebp/web build-only",
+    "preview": "pnpm --filter @ebp/web preview",
+    "typecheck": "pnpm --filter @ebp/web typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "stylelint": "stylelint \"**/*.{scss,css}\" --allow-empty-input",
+    "format": "prettier --write .",
+    "test:unit": "pnpm --filter @ebp/web test:unit",
+    "test:e2e": "pnpm --filter @ebp/web test:e2e",
+    "api:gen": "pnpm --filter @ebp/openapi gen"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "eslint": "^9.21.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-vue": "^9.32.0",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.2",
+    "stylelint": "^16.14.1",
+    "stylelint-config-standard-scss": "^14.0.0",
+    "typescript": "~5.7.3",
+    "typescript-eslint": "^8.24.0"
+  }
+}

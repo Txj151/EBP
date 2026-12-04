@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${EBP_TEST_DB_URL:jdbc:mysql://localhost:3306/ebp_platform_test?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${EBP_TEST_DB_USERNAME:ebp}
+    password: ${EBP_TEST_DB_PASSWORD:ebp}
+  flyway:
+    clean-disabled: true
+
+logging:
+  level:
+    com.ebp: info

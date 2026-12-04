@@ -1,0 +1,130 @@
+// EBP 设计令牌：企业级扁平化
+// 原则：单一强调色、发丝级分隔线、不用投影表达层次、状态色只表达状态。
+// 明暗主题通过 html.dark 覆盖变量，组件不感知主题。
+
+:root {
+  // ---------- 品牌色 ----------
+  --ebp-color-primary: #17547a;
+  --ebp-color-primary-hover: #124763;
+  --ebp-color-primary-active: #0e3a52;
+  --ebp-color-primary-soft: #e8f0f5;
+  --ebp-color-primary-border: #a9c6d6;
+
+  // ---------- 语义色 ----------
+  --ebp-color-success: #137a4f;
+  --ebp-color-warning: #96590a;
+  --ebp-color-danger: #b21f16;
+  --ebp-color-info: #5c6b7a;
+  --ebp-color-success-soft: #e6f2ec;
+  --ebp-color-warning-soft: #f7efe2;
+  --ebp-color-danger-soft: #f9e9e7;
+  --ebp-color-info-soft: #eef1f5;
+
+  // ---------- 文字 ----------
+  --ebp-color-text-primary: #17222d;
+  --ebp-color-text-secondary: #4b5b6b;
+  --ebp-color-text-tertiary: #7b8b9a;
+  --ebp-color-text-inverse: #fff;
+
+  // ---------- 表面与分隔 ----------
+  --ebp-color-bg-page: #f3f6f9;
+  --ebp-color-bg-container: #fff;
+  --ebp-color-bg-subtle: #f8fafc;
+  --ebp-color-bg-mask: rgb(18 28 38 / 48%);
+  --ebp-color-border: #e1e7ee;
+  --ebp-color-border-strong: #ccd6e0;
+
+  // ---------- 侧边导航（深色扁平） ----------
+  --ebp-color-sidebar-bg: #121c26;
+  --ebp-color-sidebar-text: #9fb0c0;
+  --ebp-color-sidebar-text-active: #fff;
+  --ebp-color-sidebar-hover: #1a2735;
+  --ebp-color-sidebar-active: #1f3243;
+  --ebp-color-sidebar-border: #1f2c3a;
+  --ebp-color-sidebar-accent: #7fb6d4;
+
+  // ---------- 间距（1-4-9 节奏） ----------
+  --ebp-spacing-1: 4px;
+  --ebp-spacing-2: 8px;
+  --ebp-spacing-3: 12px;
+  --ebp-spacing-4: 16px;
+  --ebp-spacing-5: 20px;
+  --ebp-spacing-6: 24px;
+  --ebp-spacing-8: 32px;
+  --ebp-spacing-9: 36px;
+
+  // ---------- 圆角（扁平：小半径） ----------
+  --ebp-radius-sm: 3px;
+  --ebp-radius-md: 6px;
+  --ebp-radius-lg: 10px;
+
+  // ---------- 字号 ----------
+  --ebp-font-size-xs: 12px;
+  --ebp-font-size-sm: 13px;
+  --ebp-font-size-base: 14px;
+  --ebp-font-size-lg: 16px;
+  --ebp-font-size-xl: 18px;
+  --ebp-font-size-2xl: 22px;
+  --ebp-font-size-3xl: 30px;
+
+  --ebp-line-height-tight: 1.25;
+  --ebp-line-height-base: 1.5;
+  --ebp-line-height-relaxed: 1.7;
+
+  // ---------- 层次（扁平：以边框替代投影） ----------
+  --ebp-shadow-raised: 0 1px 2px rgb(18 28 38 / 6%);
+  --ebp-shadow-overlay: 0 8px 24px rgb(18 28 38 / 12%);
+
+  // ---------- 动效 ----------
+  --ebp-duration-fast: 120ms;
+  --ebp-duration-base: 180ms;
+  --ebp-duration-slow: 260ms;
+  --ebp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // ---------- 布局尺寸 ----------
+  --ebp-header-height: 56px;
+  --ebp-tabs-height: 40px;
+  --ebp-sidebar-width: 232px;
+  --ebp-sidebar-width-collapsed: 64px;
+  --ebp-content-padding: 20px;
+  --ebp-content-max-width: 1600px;
+}
+
+html.dark {
+  --ebp-color-primary: #6ba8c9;
+  --ebp-color-primary-hover: #86bad7;
+  --ebp-color-primary-active: #a0cde5;
+  --ebp-color-primary-soft: #1d3141;
+  --ebp-color-primary-border: #2f4f65;
+
+  --ebp-color-success: #4db98b;
+  --ebp-color-warning: #d09a4a;
+  --ebp-color-danger: #e2766b;
+  --ebp-color-info: #93a3b2;
+  --ebp-color-success-soft: #17302a;
+  --ebp-color-warning-soft: #332818;
+  --ebp-color-danger-soft: #351e1c;
+  --ebp-color-info-soft: #1e2a36;
+
+  --ebp-color-text-primary: #e4ebf2;
+  --ebp-color-text-secondary: #a3b2c1;
+  --ebp-color-text-tertiary: #74848f;
+  --ebp-color-text-inverse: #101a24;
+
+  --ebp-color-bg-page: #0e1620;
+  --ebp-color-bg-container: #16202b;
+  --ebp-color-bg-subtle: #1b2733;
+  --ebp-color-bg-mask: rgb(3 7 12 / 62%);
+  --ebp-color-border: #26333f;
+  --ebp-color-border-strong: #33424f;
+
+  --ebp-color-sidebar-bg: #0b1119;
+  --ebp-color-sidebar-text: #94a5b5;
+  --ebp-color-sidebar-hover: #16202b;
+  --ebp-color-sidebar-active: #1c2b3a;
+  --ebp-color-sidebar-border: #1a2531;
+  --ebp-color-sidebar-accent: #6ba8c9;
+
+  --ebp-shadow-raised: 0 1px 2px rgb(0 0 0 / 40%);
+  --ebp-shadow-overlay: 0 8px 24px rgb(0 0 0 / 48%);
+}

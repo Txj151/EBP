@@ -1,0 +1,145 @@
+// Element Plus 主题映射：把组件库的语义变量接到 EBP 设计令牌上。
+// 扁平化要求：层次主要由边框表达，阴影只保留极弱的一级。
+
+:root {
+  // ---------- 主色 ----------
+  --el-color-primary: var(--ebp-color-primary);
+  --el-color-primary-light-3: #5d87a2;
+  --el-color-primary-light-5: #8baabd;
+  --el-color-primary-light-7: #b9ccd7;
+  --el-color-primary-light-8: #d1dde4;
+  --el-color-primary-light-9: #e8eef2;
+  --el-color-primary-dark-2: #124362;
+
+  --el-color-success: var(--ebp-color-success);
+  --el-color-success-light-9: var(--ebp-color-success-soft);
+  --el-color-warning: var(--ebp-color-warning);
+  --el-color-warning-light-9: var(--ebp-color-warning-soft);
+  --el-color-danger: var(--ebp-color-danger);
+  --el-color-danger-light-9: var(--ebp-color-danger-soft);
+  --el-color-error: var(--ebp-color-danger);
+  --el-color-info: var(--ebp-color-info);
+  --el-color-info-light-9: var(--ebp-color-info-soft);
+
+  // ---------- 表面 ----------
+  --el-bg-color: var(--ebp-color-bg-container);
+  --el-bg-color-page: var(--ebp-color-bg-page);
+  --el-bg-color-overlay: var(--ebp-color-bg-container);
+  --el-fill-color-blank: var(--ebp-color-bg-container);
+  --el-fill-color-light: var(--ebp-color-bg-subtle);
+  --el-fill-color-lighter: var(--ebp-color-bg-subtle);
+
+  // ---------- 文字 ----------
+  --el-text-color-primary: var(--ebp-color-text-primary);
+  --el-text-color-regular: var(--ebp-color-text-secondary);
+  --el-text-color-secondary: var(--ebp-color-text-tertiary);
+  --el-text-color-placeholder: var(--ebp-color-text-tertiary);
+  --el-text-color-disabled: var(--ebp-color-text-tertiary);
+
+  // ---------- 边框 ----------
+  --el-border-color: var(--ebp-color-border);
+  --el-border-color-light: var(--ebp-color-border);
+  --el-border-color-lighter: var(--ebp-color-border);
+  --el-border-color-extra-light: var(--ebp-color-border);
+  --el-border-color-hover: var(--ebp-color-border-strong);
+
+  // ---------- 形状与层次 ----------
+  --el-border-radius-base: var(--ebp-radius-sm);
+  --el-border-radius-small: var(--ebp-radius-sm);
+  --el-border-radius-round: 999px;
+  --el-box-shadow: var(--ebp-shadow-overlay);
+  --el-box-shadow-light: var(--ebp-shadow-raised);
+  --el-box-shadow-lighter: var(--ebp-shadow-raised);
+  --el-box-shadow-dark: var(--ebp-shadow-overlay);
+
+  --el-font-size-base: var(--ebp-font-size-base);
+  --el-transition-duration: var(--ebp-duration-base);
+
+  // 表格：跟随令牌，否则暗色下表格内部会保留近黑底
+  --el-table-bg-color: var(--ebp-color-bg-container);
+  --el-table-tr-bg-color: var(--ebp-color-bg-container);
+  --el-table-header-bg-color: var(--ebp-color-bg-subtle);
+  --el-table-row-hover-bg-color: var(--ebp-color-bg-subtle);
+  --el-table-border-color: var(--ebp-color-border);
+  --el-table-header-text-color: var(--ebp-color-text-secondary);
+  --el-table-text-color: var(--ebp-color-text-primary);
+}
+
+html.dark {
+  --el-mask-color: var(--ebp-color-bg-mask);
+
+  // 深色下 Element Plus 自带一套 #141414 默认值，必须显式覆盖成 EBP 令牌
+  --el-bg-color: var(--ebp-color-bg-container);
+  --el-bg-color-page: var(--ebp-color-bg-page);
+  --el-bg-color-overlay: var(--ebp-color-bg-container);
+  --el-fill-color-blank: var(--ebp-color-bg-container);
+  --el-fill-color-light: var(--ebp-color-bg-subtle);
+  --el-fill-color-lighter: var(--ebp-color-bg-subtle);
+  --el-fill-color-dark: var(--ebp-color-bg-subtle);
+
+  --el-text-color-primary: var(--ebp-color-text-primary);
+  --el-text-color-regular: var(--ebp-color-text-secondary);
+  --el-text-color-secondary: var(--ebp-color-text-tertiary);
+  --el-text-color-placeholder: var(--ebp-color-text-tertiary);
+  --el-text-color-disabled: var(--ebp-color-text-tertiary);
+
+  --el-border-color: var(--ebp-color-border);
+  --el-border-color-light: var(--ebp-color-border);
+  --el-border-color-lighter: var(--ebp-color-border);
+  --el-border-color-extra-light: var(--ebp-color-border);
+  --el-border-color-hover: var(--ebp-color-border-strong);
+
+  // 深色下主色需要提亮，否则按钮与链接对比度不足
+  --el-color-primary: var(--ebp-color-primary);
+  --el-color-primary-light-3: #7fb6d4;
+  --el-color-primary-light-5: #9ac6de;
+  --el-color-primary-light-7: #b6d6e8;
+  --el-color-primary-light-8: #c4def0;
+  --el-color-primary-light-9: var(--ebp-color-primary-soft);
+  --el-color-primary-dark-2: #4d8bab;
+}
+
+// ---------- 组件级扁平化修正 ----------
+.el-button {
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.el-card,
+.el-dropdown-menu,
+.el-select-dropdown,
+.el-popper {
+  box-shadow: var(--ebp-shadow-overlay);
+}
+
+// 表格：细线、无斑马纹外的多余装饰
+.el-table th.el-table__cell {
+  background: var(--ebp-color-bg-subtle);
+  font-weight: 600;
+  color: var(--ebp-color-text-secondary);
+}
+
+.el-table .el-table__cell {
+  font-variant-numeric: tabular-nums;
+}
+
+// 输入类控件：靠边框表达可交互，不靠内阴影
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px var(--ebp-color-border) inset;
+
+  &:hover {
+    box-shadow: 0 0 0 1px var(--ebp-color-border-strong) inset;
+  }
+
+  &.is-focus,
+  &:focus-within {
+    box-shadow: 0 0 0 1px var(--ebp-color-primary) inset;
+  }
+}
+
+.el-form-item__label {
+  color: var(--ebp-color-text-secondary);
+  font-weight: 500;
+}
