@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ebp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-ebp_root}
+      MYSQL_DATABASE: ebp_platform
+      MYSQL_USER: ebp
+      MYSQL_PASSWORD: ${EBP_DB_PASSWORD:-ebp}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+    ports:
+      - "3307:3306"
+    volumes:
+      - ebp-mysql-data:/var/lib/mysql
+      # 首次初始化时创建各模块 schema 并授权；已有数据卷不会重复执行
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uebp", "-pebp"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  ebp-mysql-data:

@@ -1,0 +1,12 @@
+{
+  "name": "@ebp/openapi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "openapi-typescript http://localhost:8080/v3/api-docs -o ./src/schema.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.6.1"
+  }
+}

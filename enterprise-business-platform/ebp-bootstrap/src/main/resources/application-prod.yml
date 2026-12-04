@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${EBP_DB_URL}
+    username: ${EBP_DB_USERNAME}
+    password: ${EBP_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+logging:
+  level:
+    com.ebp: info

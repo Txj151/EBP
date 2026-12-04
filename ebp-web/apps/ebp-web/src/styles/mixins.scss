@@ -1,0 +1,35 @@
+// 扁平化：层次靠边框与背景色区分，而不是阴影。
+
+@mixin surface {
+  border: 1px solid var(--ebp-color-border);
+  border-radius: var(--ebp-radius-md);
+  background: var(--ebp-color-bg-container);
+}
+
+@mixin surface-flat {
+  border-radius: var(--ebp-radius-sm);
+  background: var(--ebp-color-bg-subtle);
+}
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid var(--ebp-color-primary);
+  outline-offset: $offset;
+}
+
+@mixin interactive {
+  transition:
+    background-color var(--ebp-duration-fast) var(--ebp-ease-out),
+    border-color var(--ebp-duration-fast) var(--ebp-ease-out),
+    color var(--ebp-duration-fast) var(--ebp-ease-out);
+}
+
+// 兼容旧调用点
+@mixin card {
+  @include surface;
+}

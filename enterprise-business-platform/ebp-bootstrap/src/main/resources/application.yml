@@ -1,0 +1,72 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: ebp
+  profiles:
+    active: dev
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations:
+      - classpath:db/migration/platform
+      - classpath:db/migration/tenant
+      - classpath:db/migration/identity
+      - classpath:db/migration/organization
+      - classpath:db/migration/transaction
+      - classpath:db/migration/workflow
+      - classpath:db/migration/notification
+      - classpath:db/migration/analytics
+      - classpath:db/migration/integration
+    table: flyway_schema_history
+
+mybatis-plus:
+  mapper-locations:
+    - classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+ebp:
+  tenant:
+    ignore-tables: sys_dict_type,sys_dict_item,sys_config
+  security:
+    # 生产环境必须通过环境变量 EBP_TOKEN_SECRET 覆盖，长度至少 32 个字符
+    token-secret: ${EBP_TOKEN_SECRET:ebp-dev-only-token-secret-change-me-32}
+    access-token-ttl-minutes: 120
+    refresh-token-ttl-minutes: 10080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-}] %logger{36} - %msg%n"
